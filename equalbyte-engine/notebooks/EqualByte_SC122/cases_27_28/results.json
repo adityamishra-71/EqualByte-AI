@@ -1,0 +1,142 @@
+{
+  "sc": "1.2.2",
+  "browser": "153.0.8010.12",
+  "hashes": {
+    "silent": "b23af440ed4ade63c15ea8d9859626a48f22e4da77ac23c23fb03fcc24852251",
+    "15": "7d3010aae0698a4f213d9f224712cdc0b01a1cc1ab920729e22087ac1d3ed203"
+  },
+  "results": {
+    "27": {
+      "title": "Video without an audio stream",
+      "element": "video#case-27",
+      "expected": "NOT APPLICABLE",
+      "media": "silent",
+      "reference": null,
+      "review": "pending human review",
+      "recommendation": "Assess the visual information under SC 1.2.1.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": false,
+        "ready": null,
+        "mode": null,
+        "article": "",
+        "label": "",
+        "parsed": [],
+        "ended": true,
+        "frames": 142,
+        "audio": false,
+        "events": [],
+        "final_mode": null
+      },
+      "result": "NOT APPLICABLE",
+      "actual": "Verified silent video-only fixture."
+    },
+    "28": {
+      "title": "Audio present but initially muted",
+      "element": "video#case-28",
+      "expected": "FAIL",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "Add captions even when playback starts muted.",
+      "evidence": {
+        "width": 640,
+        "muted": true,
+        "track": false,
+        "ready": null,
+        "mode": null,
+        "article": "",
+        "label": "",
+        "parsed": [],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [],
+        "final_mode": null
+      },
+      "result": "FAIL",
+      "actual": "Audio exists even though the player starts muted."
+    },
+    "28-fixed": {
+      "title": "Audio present but initially muted • after correction",
+      "element": "video#case-28",
+      "expected": "PASS",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "width": 640,
+        "muted": true,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the alarm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1120,
+            "active": [
+              "Leave the building when you hear the alarm."
+            ]
+          },
+          {
+            "ms": 3302,
+            "active": []
+          },
+          {
+            "ms": 4962,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6569,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "PASS",
+      "actual": "Cue content and timing match the authored reference or an accepted equivalent."
+    }
+  }
+}

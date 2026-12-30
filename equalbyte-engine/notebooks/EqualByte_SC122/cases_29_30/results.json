@@ -1,0 +1,43 @@
+{
+  "sc": "1.2.2",
+  "browser": "153.0.8010.12",
+  "hashes": {},
+  "results": {
+    "29": {
+      "title": "Generated live audiovisual stream",
+      "element": "video#case-29",
+      "expected": "NOT APPLICABLE",
+      "media": null,
+      "reference": null,
+      "review": "pending human review",
+      "recommendation": "Assess live synchronized media under SC 1.2.4.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": false,
+        "ready": null,
+        "mode": null,
+        "article": "",
+        "label": "",
+        "parsed": [],
+        "live": true
+      },
+      "result": "NOT APPLICABLE",
+      "actual": "Live audio and video tracks detected."
+    },
+    "30": {
+      "title": "Third-party player unavailable",
+      "element": "iframe",
+      "expected": "MANUAL REVIEW",
+      "media": null,
+      "reference": null,
+      "review": "pending human review",
+      "recommendation": "Inspect the provider’s player and alternatives before assigning a verdict.",
+      "evidence": {
+        "blocked": true
+      },
+      "result": "MANUAL REVIEW",
+      "actual": "Player unavailable. Caption coverage is unknown."
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "sc": "1.2.2",
+  "browser": "153.0.8010.12",
+  "hashes": {
+    "15": "7d3010aae0698a4f213d9f224712cdc0b01a1cc1ab920729e22087ac1d3ed203"
+  },
+  "results": {
+    "19": {
+      "title": "Simulated automatic caption error",
+      "element": "video#case-19",
+      "expected": "FAIL",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "Correct the simulated transcription error from arm to alarm.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the arm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1133,
+            "active": [
+              "Leave the building when you hear the arm."
+            ]
+          },
+          {
+            "ms": 3312,
+            "active": []
+          },
+          {
+            "ms": 4965,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6574,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "FAIL",
+      "actual": "Observed 'Leave the building when you hear the arm.'. Reference: 'Leave the building when you hear the alarm.'."
+    },
+    "19-fixed": {
+      "title": "Simulated automatic caption error • after correction",
+      "element": "video#case-19",
+      "expected": "PASS",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the alarm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1140,
+            "active": [
+              "Leave the building when you hear the alarm."
+            ]
+          },
+          {
+            "ms": 3333,
+            "active": []
+          },
+          {
+            "ms": 4973,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6587,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "PASS",
+      "actual": "Cue content and timing match the authored reference or an accepted equivalent."
+    },
+    "20": {
+      "title": "Corrected automatic caption example",
+      "element": "video#case-20",
+      "expected": "PASS",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the alarm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1138,
+            "active": [
+              "Leave the building when you hear the alarm."
+            ]
+          },
+          {
+            "ms": 3319,
+            "active": []
+          },
+          {
+            "ms": 4977,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6579,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "PASS",
+      "actual": "Cue content and timing match the authored reference or an accepted equivalent."
+    }
+  }
+}

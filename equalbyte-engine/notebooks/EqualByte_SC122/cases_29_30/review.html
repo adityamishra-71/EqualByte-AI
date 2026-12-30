@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EqualByte • Captions lab</title><style>
+body{font:17px/1.5 system-ui;background:#f5f8fa;color:#142a40;max-width:780px;margin:2rem auto;padding:0 4%}
+video{display:block;width:100%;background:#112238}select,button{font:inherit;max-width:100%;padding:.45em}
+.captions{background:#0d1826;color:white;text-align:center;font-size:1.2em;min-height:2em}
+small{color:#116352;font-weight:bold}pre{white-space:pre-wrap}button{margin-top:.5em}
+</style><small>EQUALBYTE &nbsp; / &nbsp; WCAG 1.2.2 &nbsp; / &nbsp; LEVEL A</small>
+<h1>Prerecorded captions lab</h1><label for="pick">Choose a case or repair</label><br><select id="pick"></select>
+    <p id="status"></p><div id="stage"></div><p id="actual"></p><p id="fix"></p>
+    <details><summary>Caption source and browser evidence</summary><pre id="source"></pre></details>
+    <p>Controlled examples only. The review page simulates unavailable resources offline.
+    Tests use Chromium with intercepted requests. Human review is pending.</p>
+    <script>
+function mount(c, media, test){
+ const box=document.getElementById('stage'), k=c.kind;
+ if(window.clean)window.clean();
+ box.replaceChildren();
+ let url, timer, ac, stream;
+ window.clean=()=>{if(url)URL.revokeObjectURL(url);clearInterval(timer);
+    if(stream)stream.getTracks().forEach(t=>t.stop());if(ac)ac.close()};
+ if(k==='blocked'){
+   const frame=document.createElement('iframe');frame.title='External media player';
+   if(test)frame.src='https://provider.invalid/player';
+   else frame.srcdoc='<p>Simulated unavailable player</p>';
+   box.append(frame);return;
+ }
+ if(c.text){
+   let p=document.createElement('p');p.id='article';p.textContent=c.text;box.append(p)
+ }
+ if(k==='alternative'){
+   let p=document.createElement('p');p.id='label';p.textContent='Video alternative for the text above';box.append(p)
+ }
+ const v=document.createElement('video');v.id='case-'+c.n;v.controls=true;
+ v.setAttribute('aria-label',c.title);v.muted=k==='muted';box.append(v);
+ window.events=[];window.playError='';
+ if(k==='live'){
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   canvas.width=640;canvas.height=360;
+   const draw=()=>{ctx.fillStyle='#17253b';ctx.fillRect(0,0,640,360);ctx.fillStyle='white';
+    ctx.font='26px sans-serif';ctx.fillText('Live clock   '+new Date().toLocaleTimeString(),60,155)};
+   draw();timer=setInterval(draw,150);stream=canvas.captureStream(8);
+   ac=new AudioContext();const d=ac.createMediaStreamDestination(),o=ac.createOscillator(),g=ac.createGain();
+   g.gain.value=.025;o.connect(g).connect(d);o.start();stream.addTrack(d.stream.getAudioTracks()[0]);
+   v.srcObject=stream;v.onplay=()=>ac.resume();return
+ }
+ v.src='data:video/webm;base64,'+media;
+ if(k==='custom'){
+   const div=document.createElement('div');div.className='captions';box.append(div);
+   const draw=()=>{const ms=v.currentTime*1000, active=c.cues.filter(([a,b])=>ms>=a&&ms<b).map(x=>x[2]);
+     if(div.textContent!==active.join(' ')){
+       div.textContent=active.join(' ');
+       events.push({ms:Math.round(ms),active:div.getBoundingClientRect().height && div.innerText?[div.innerText]:[]})
+     }};
+   timer=setInterval(draw,25);v.onseeked=draw;return
+ }
+ if(c.vtt===null&&k!=='404')return;
+ const t=document.createElement('track');t.kind='captions';t.label='English';t.srclang='en';
+ t.default=k!=='toggle';
+ url=URL.createObjectURL(new Blob([c.vtt||''],{type:'text/vtt'}));
+ t.src=k==='404'?(test?'/missing.vtt':'data:text/vtt,'):url;
+ v.append(t);t.track.mode=k==='toggle'?'disabled':'showing';
+ t.track.oncuechange=()=>events.push({ms:Math.round(v.currentTime*1000),
+   active:Array.from(t.track.activeCues||[],a=>a.text)});
+ if(k==='toggle'){
+   const btn=document.createElement('button');btn.textContent='Enable captions';
+   btn.onclick=()=>{t.track.mode='showing';btn.textContent='Captions enabled'};box.append(btn)
+ }
+}
+
+const media={};const jobs={"29": {"n": 29, "title": "Generated live audiovisual stream", "expected": "NOT APPLICABLE", "cues": null, "media": null, "kind": "live", "action": "Assess live synchronized media under SC 1.2.4.", "text": "", "vtt": null}, "30": {"n": 30, "title": "Third-party player unavailable", "expected": "MANUAL REVIEW", "cues": null, "media": null, "kind": "blocked", "action": "Inspect the provider\u2019s player and alternatives before assigning a verdict.", "text": "", "vtt": null}};const results={"29": {"title": "Generated live audiovisual stream", "element": "video#case-29", "expected": "NOT APPLICABLE", "media": null, "reference": null, "review": "pending human review", "recommendation": "Assess live synchronized media under SC 1.2.4.", "evidence": {"width": 640, "muted": false, "track": false, "ready": null, "mode": null, "article": "", "label": "", "parsed": [], "live": true}, "result": "NOT APPLICABLE", "actual": "Live audio and video tracks detected."}, "30": {"title": "Third-party player unavailable", "element": "iframe", "expected": "MANUAL REVIEW", "media": null, "reference": null, "review": "pending human review", "recommendation": "Inspect the provider\u2019s player and alternatives before assigning a verdict.", "evidence": {"blocked": true}, "result": "MANUAL REVIEW", "actual": "Player unavailable. Caption coverage is unknown."}};
+    const el=id=>document.getElementById(id), pick=el('pick');
+    for(const key of Object.keys(jobs).sort())pick.add(new Option(key+' · '+jobs[key].title,key));
+    function update(){
+      const c=jobs[pick.value],r=results[pick.value];
+      el('status').textContent='Observed '+r.result+'   /   Expected '+r.expected;
+      mount(c,media[c.media],false);
+      el('actual').textContent=r.actual;
+      el('fix').textContent=r.recommendation;
+      el('source').textContent=(c.vtt||'No separate WebVTT file')+'\n'+JSON.stringify(r,null,2);
+    }
+    pick.onchange=update;update();
+    </script></html>

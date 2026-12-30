@@ -1,0 +1,152 @@
+{
+  "sc": "1.2.2",
+  "browser": "153.0.8010.12",
+  "hashes": {
+    "15": "7d3010aae0698a4f213d9f224712cdc0b01a1cc1ab920729e22087ac1d3ed203"
+  },
+  "results": {
+    "25": {
+      "title": "Clearly labelled equivalent to text",
+      "element": "video#case-25",
+      "expected": "EXEMPT",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": false,
+        "ready": null,
+        "mode": null,
+        "article": "Safety drill. Leave the building when you hear the alarm. The alarm beeps three times.",
+        "label": "Video alternative for the text above",
+        "parsed": [],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [],
+        "final_mode": null
+      },
+      "result": "EXEMPT",
+      "actual": "The labelled video repeats the complete text."
+    },
+    "26": {
+      "title": "Labelled alternative adds instructions",
+      "element": "video#case-26",
+      "expected": "FAIL",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "Caption the extra instruction and remove the inaccurate alternative label.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": false,
+        "ready": null,
+        "mode": null,
+        "article": "Safety drill. The alarm beeps three times.",
+        "label": "Video alternative for the text above",
+        "parsed": [],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [],
+        "final_mode": null
+      },
+      "result": "FAIL",
+      "actual": "The reference text omits the instruction to leave the building."
+    },
+    "26-fixed": {
+      "title": "Labelled alternative adds instructions • after correction",
+      "element": "video#case-26",
+      "expected": "PASS",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the alarm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1123,
+            "active": [
+              "Leave the building when you hear the alarm."
+            ]
+          },
+          {
+            "ms": 3315,
+            "active": []
+          },
+          {
+            "ms": 4963,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6564,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "PASS",
+      "actual": "Cue content and timing match the authored reference or an accepted equivalent."
+    }
+  }
+}

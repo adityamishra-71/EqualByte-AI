@@ -1,0 +1,173 @@
+{
+  "sc": "1.2.2",
+  "level": "A",
+  "source": "controlled prerecorded fixture",
+  "media_sha256": "f925d2bfdc76ccf0eaa6d23dec0004ad6854d954d680507c86195f0058c84e18",
+  "reference_ms": [
+    [
+      300,
+      1150,
+      "[Start tone]"
+    ],
+    [
+      4100,
+      6650,
+      "[Audience laughs]"
+    ]
+  ],
+  "browser_version": "153.0.8010.12",
+  "purpose": "The off-screen reaction reveals whether the joke made the audience laugh.",
+  "assertions_matched": 3,
+  "checks": [
+    {
+      "case": "17",
+      "title": "Audience reaction omitted",
+      "expected": "FAIL",
+      "review_status": "pending human review",
+      "result": "FAIL",
+      "browser": {
+        "error": null,
+        "loaded": true,
+        "mode": "showing",
+        "kind": "captions",
+        "duration_ms": 7508,
+        "width": 768,
+        "cues": [
+          [
+            300,
+            1150,
+            "[Start tone]"
+          ]
+        ],
+        "ended": true,
+        "playback_error": null,
+        "events": [
+          {
+            "ms": 305,
+            "active": [
+              "[Start tone]"
+            ]
+          },
+          {
+            "ms": 1154,
+            "active": []
+          }
+        ],
+        "audio_bytes": 28198,
+        "frames": 30
+      },
+      "actual": "The tone is captioned. The audience's response is missing.",
+      "recommendation": "Keep the tone. Add [Audience laughs] at 4.100–6.650 s. Replay and check both sounds."
+    },
+    {
+      "case": "17-fixed",
+      "title": "Audience reaction restored",
+      "expected": "PASS",
+      "review_status": "pending human review",
+      "result": "PASS",
+      "browser": {
+        "error": null,
+        "loaded": true,
+        "mode": "showing",
+        "kind": "captions",
+        "duration_ms": 7508,
+        "width": 768,
+        "cues": [
+          [
+            300,
+            1150,
+            "[Start tone]"
+          ],
+          [
+            4100,
+            6650,
+            "[Audience laughs]"
+          ]
+        ],
+        "ended": true,
+        "playback_error": null,
+        "events": [
+          {
+            "ms": 314,
+            "active": [
+              "[Start tone]"
+            ]
+          },
+          {
+            "ms": 1163,
+            "active": []
+          },
+          {
+            "ms": 4106,
+            "active": [
+              "[Audience laughs]"
+            ]
+          },
+          {
+            "ms": 6652,
+            "active": []
+          }
+        ],
+        "audio_bytes": 28198,
+        "frames": 30
+      },
+      "actual": "Both the tone and the off-screen laughter have synchronized captions.",
+      "recommendation": "No correction needed for this fixture."
+    },
+    {
+      "case": "18",
+      "title": "Both sounds captioned",
+      "expected": "PASS",
+      "review_status": "pending human review",
+      "result": "PASS",
+      "browser": {
+        "error": null,
+        "loaded": true,
+        "mode": "showing",
+        "kind": "captions",
+        "duration_ms": 7508,
+        "width": 768,
+        "cues": [
+          [
+            300,
+            1150,
+            "[Start tone]"
+          ],
+          [
+            4100,
+            6650,
+            "[Audience laughter]"
+          ]
+        ],
+        "ended": true,
+        "playback_error": null,
+        "events": [
+          {
+            "ms": 308,
+            "active": [
+              "[Start tone]"
+            ]
+          },
+          {
+            "ms": 1158,
+            "active": []
+          },
+          {
+            "ms": 4101,
+            "active": [
+              "[Audience laughter]"
+            ]
+          },
+          {
+            "ms": 6656,
+            "active": []
+          }
+        ],
+        "audio_bytes": 28198,
+        "frames": 30
+      },
+      "actual": "Both the tone and the off-screen laughter have synchronized captions.",
+      "recommendation": "No correction needed for this fixture."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "sc": "1.2.2",
+  "browser": "153.0.8010.12",
+  "hashes": {
+    "15": "7d3010aae0698a4f213d9f224712cdc0b01a1cc1ab920729e22087ac1d3ed203"
+  },
+  "results": {
+    "23": {
+      "title": "Closed captions initially disabled",
+      "element": "video#case-23",
+      "expected": "PASS",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "initial_mode": "disabled",
+        "width": 640,
+        "muted": false,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the alarm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1122,
+            "active": [
+              "Leave the building when you hear the alarm."
+            ]
+          },
+          {
+            "ms": 3302,
+            "active": []
+          },
+          {
+            "ms": 4964,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6575,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "PASS",
+      "actual": "Cue content and timing match the authored reference or an accepted equivalent."
+    },
+    "24": {
+      "title": "Transcript without timed captions",
+      "element": "video#case-24",
+      "expected": "FAIL",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "Retain the transcript and add timed captions.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": false,
+        "ready": null,
+        "mode": null,
+        "article": "Transcript: Safety drill. Leave the building when you hear the alarm. The alarm beeps three times.",
+        "label": "",
+        "parsed": [],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [],
+        "final_mode": null
+      },
+      "result": "FAIL",
+      "actual": "Only untimed text is available."
+    },
+    "24-fixed": {
+      "title": "Transcript without timed captions • after correction",
+      "element": "video#case-24",
+      "expected": "PASS",
+      "media": "15",
+      "reference": [
+        [
+          1120,
+          3300,
+          "Leave the building when you hear the alarm."
+        ],
+        [
+          4960,
+          6560,
+          "[Alarm beeps three times]"
+        ]
+      ],
+      "review": "pending human review",
+      "recommendation": "No change required for this controlled example.",
+      "evidence": {
+        "width": 640,
+        "muted": false,
+        "track": true,
+        "ready": 2,
+        "mode": "showing",
+        "article": "Transcript: Safety drill. Leave the building when you hear the alarm. The alarm beeps three times.",
+        "label": "",
+        "parsed": [
+          [
+            1120,
+            3300,
+            "Leave the building when you hear the alarm."
+          ],
+          [
+            4960,
+            6560,
+            "[Alarm beeps three times]"
+          ]
+        ],
+        "ended": true,
+        "frames": 142,
+        "audio": true,
+        "events": [
+          {
+            "ms": 1123,
+            "active": [
+              "Leave the building when you hear the alarm."
+            ]
+          },
+          {
+            "ms": 3314,
+            "active": []
+          },
+          {
+            "ms": 4969,
+            "active": [
+              "[Alarm beeps three times]"
+            ]
+          },
+          {
+            "ms": 6562,
+            "active": []
+          }
+        ],
+        "final_mode": "showing"
+      },
+      "result": "PASS",
+      "actual": "Cue content and timing match the authored reference or an accepted equivalent."
+    }
+  }
+}
